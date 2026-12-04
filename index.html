@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Somewhere Between You &amp; Me ♡</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="wrap">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="eyebrow">A LITTLE CORNER OF THE INTERNET ♡</div>
+      <h1>Somewhere<br>Between You &amp; Me</h1>
+      <div class="subtitle">Two hearts, two screens, one little world.</div>
+      <div class="heart">♡</div>
+      <p class="tagline">A place for our memories, letters, and everything in between.</p>
+      <button class="action" onclick="showTab('memories')">Explore our little world ↓</button>
+    </header>
+
+
+    <section class="card account-card">
+      <div class="account-heading"><div><div class="small">OUR PRIVATE SPACE ♡</div><h2>Make this world ours.</h2><p class="small">Sign in, create a shared world, or join with an invite code.</p></div><span id="connectionStatus" class="status-pill">Connecting…</span></div>
+      <div id="authPanel">
+        <input id="authEmail" type="email" placeholder="Email address" autocomplete="email">
+        <input id="authPassword" type="password" placeholder="Password" autocomplete="current-password">
+        <div class="button-row"><button class="action" id="signIn">Sign in</button><button class="secondary" id="signUp">Create account</button></div>
+      </div>
+      <div id="worldPanel" hidden>
+        <div class="signed-in-row"><span id="signedInAs" class="small"></span><button class="secondary" id="signOut">Sign out</button></div>
+        <div id="worldChooser" class="auth-grid">
+          <div><h3>Create our world</h3><input id="worldName" type="text" placeholder="Give our world a name"><button class="action" id="createWorld">Create world ♡</button></div>
+          <div><h3>Join with a code</h3><input id="inviteCode" type="text" placeholder="Enter invite code"><button class="secondary" id="joinWorld">Join our world</button></div>
+        </div>
+        <div id="activeWorld" class="soft" hidden><div class="small">CURRENT SHARED WORLD</div><div class="world-name-row"><strong id="activeWorldName"></strong><button class="secondary" id="copyInvite">Copy invite code</button></div><div class="small">Invite code: <strong id="activeInviteCode"></strong></div><button class="secondary" id="switchWorld">Switch / join another world</button></div>
+      </div>
+      <p id="appStatus" class="small" aria-live="polite"></p>
+    </section>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-tab="home">♡ Home</button>
+      <button data-tab="memories">Memories</button>
+      <button data-tab="mailbox">Mailbox</button>
+      <button data-tab="champ">🏐 Championship</button>
+      <button data-tab="letters">Secret letters</button>
+      <button data-tab="bucket">Bucket list</button>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home" class="panel active">
+      <div class="card">
+        <div class="small">DEAR YOU,</div>
+        <h2>Welcome to our little world.</h2>
+        <p>
+          This is where we keep the little things that make us, us. The silly moments,
+          the late-night talks, the games, and all the memories still waiting to happen.
+        </p>
+        <div class="script" style="text-align:right">— made with love ♡</div>
+      </div>
+
+      <div class="grid">
+        <div class="tile">
+          <div class="emoji">📷</div>
+          <h3>Our memories</h3>
+          <div class="small">Little moments, forever</div>
+        </div>
+        <div class="tile">
+          <div class="emoji">💌</div>
+          <h3>Our mailbox</h3>
+          <div class="small">A message just for you</div>
+        </div>
+        <div class="tile">
+          <div class="emoji">🏐</div>
+          <h3>Your big day</h3>
+          <div class="small">Always proud of you</div>
+        </div>
+        <div class="tile">
+          <div class="emoji">🌷</div>
+          <h3>Our future</h3>
+          <div class="small">Things we'll do together</div>
+        </div>
+      </div>
+
+      <div class="soft" style="text-align:center;margin-top:12px">
+        <i>A little reminder</i><br>
+        <strong style="font-size:20px;font-weight:normal">You are my favorite notification.</strong> ♡
+      </div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section id="memories" class="panel">
+      <div class="card">
+        <h2>Our little memories 📷</h2>
+        <p class="small">Every screenshot, every silly moment, every piece of us.</p>
+        <label class="small" for="photoInput">Choose photos</label>
+        <input id="photoInput" type="file" accept="image/*" multiple>
+        <input id="photoCaption" type="text" placeholder="Write a caption for your memory...">
+        <button class="action" id="addPhoto">Add to scrapbook ♡</button>
+      </div>
+      <div id="gallery" class="gallery"></div>
+    </section>
+
+    <!-- MAILBOX -->
+    <section id="mailbox" class="panel">
+      <div class="card">
+        <h2>You've got mail! 💌</h2>
+        <p class="small">Leave a little message for the other person.</p>
+        <input id="sender" type="text" placeholder="Your name or nickname">
+        <textarea id="messageInput" placeholder="Write something sweet..."></textarea>
+        <button class="action" id="sendMessage">Put letter in mailbox ♡</button>
+      </div>
+      <div id="inbox"></div>
+    </section>
+
+    <!-- CHAMPIONSHIP -->
+    <section id="champ" class="panel">
+      <div class="card">
+        <h2>Your championship corner 🏐</h2>
+        <p class="small">Whatever the scoreboard says, I'm proud of you.</p>
+        <div class="grid">
+          <button class="action" id="win">🏆 We won!</button>
+          <button class="secondary" id="lose">♡ We gave it our best</button>
+        </div>
+        <div id="result" class="soft" style="text-align:center;margin-top:15px">
+          <div style="font-size:38px">🏐</div>
+          <h2>A message for your big day</h2>
+          <p>Choose an outcome above to open your surprise.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECRET LETTERS -->
+    <section id="letters" class="panel">
+      <div class="card">
+        <h2>Letters for later ✉️</h2>
+        <p class="small">Write a letter for a special moment. Keep it here until the right time.</p>
+        <input id="letterTitle" type="text" placeholder="Open when... (e.g. you miss me)">
+        <textarea id="letterBody" placeholder="Dear you..."></textarea>
+        <button class="action" id="saveLetter">Seal this letter ♡</button>
+      </div>
+      <div id="letterList"></div>
+    </section>
+
+    <!-- BUCKET LIST -->
+    <section id="bucket" class="panel">
+      <div class="card">
+        <h2>Someday, you &amp; me 🌷</h2>
+        <p class="small">Little dreams and plans for when we get to be together.</p>
+        <input id="planInput" type="text" placeholder="Something we want to do together...">
+        <button class="action" id="addPlan">Add to our list +</button>
+      </div>
+      <div id="plans"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="script">Distance means so little when someone means so much.</div>
+      <div>made for two ♡</div>
+    </footer>
+
+    <div class="notice"><strong>Private shared scrapbook:</strong> Your account and shared-world data are stored in Supabase. Keep your password private. Photos are stored in a private bucket and displayed using temporary signed links.</div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
