@@ -9,10 +9,41 @@
 </head>
 
 <body>
+  <!-- Decor sprite: reuse any piece with <svg class="sticker"><use href="#NAME"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="cloud" viewBox="0 0 100 64"><g fill="#fff"><circle cx="30" cy="38" r="20"/><circle cx="52" cy="28" r="26"/><circle cx="76" cy="38" r="19"/><rect x="12" y="38" width="80" height="20" rx="10"/></g></symbol>
+      <symbol id="sun" viewBox="0 0 100 100"><g stroke="#ffc98a" stroke-width="6" stroke-linecap="round"><path d="M50 6v12M50 82v12M6 50h12M82 50h12M19 19l8 8M73 73l8 8M81 19l-8 8M27 73l-8 8"/></g><circle cx="50" cy="50" r="24" fill="#ffe0a8"/><circle cx="42" cy="46" r="2.4" fill="#c98a6a"/><circle cx="58" cy="46" r="2.4" fill="#c98a6a"/><path d="M43 56q7 6 14 0" stroke="#c98a6a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="37" cy="54" r="4" fill="#ffb7a0" opacity=".6"/><circle cx="63" cy="54" r="4" fill="#ffb7a0" opacity=".6"/></symbol>
+      <symbol id="moon" viewBox="0 0 100 100"><path d="M64 10a40 40 0 1 0 26 62A34 34 0 0 1 64 10z" fill="#fbeec4"/><circle cx="40" cy="58" r="4" fill="#f1dca0"/><circle cx="52" cy="76" r="3" fill="#f1dca0"/><circle cx="34" cy="38" r="2.5" fill="#f1dca0"/></symbol>
+      <symbol id="star" viewBox="0 0 20 20"><path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="#fff6d6"/></symbol>
+      <symbol id="lily-pink" viewBox="0 0 100 100"><g fill="#f4b3c9" stroke="#e48fb0" stroke-width="1.5"><ellipse cx="50" cy="26" rx="10" ry="25"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(300 50 50)"/></g><g stroke="#d46f97" stroke-width="1.4" stroke-linecap="round"><path d="M50 50V18M50 50L24 35M50 50L76 35M50 50L50 82M50 50L24 65M50 50L76 65" opacity=".45"/></g><circle cx="50" cy="50" r="7" fill="#ffd76a"/><g fill="#c0507a"><circle cx="50" cy="38" r="2.4"/><circle cx="40" cy="55" r="2.4"/><circle cx="60" cy="55" r="2.4"/></g></symbol>
+      <symbol id="lily-white" viewBox="0 0 100 100"><g fill="#fff" stroke="#e6cfd8" stroke-width="1.5"><ellipse cx="50" cy="26" rx="10" ry="25"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="10" ry="25" transform="rotate(300 50 50)"/></g><g stroke="#e9d9a8" stroke-width="1.4" stroke-linecap="round" opacity=".7"><path d="M50 50V18M50 50L24 35M50 50L76 35M50 50L50 82M50 50L24 65M50 50L76 65"/></g><circle cx="50" cy="50" r="7" fill="#ffd76a"/><g fill="#d9a441"><circle cx="50" cy="38" r="2.4"/><circle cx="40" cy="55" r="2.4"/><circle cx="60" cy="55" r="2.4"/></g></symbol>
+      <symbol id="icecream" viewBox="0 0 100 100"><path d="M30 54L50 96L70 54Z" fill="#edc088"/><path d="M36 66L58 66M42 78L58 78M36 54L56 90M50 54L64 80M44 54L40 62" stroke="#d99f5f" stroke-width="2.2" fill="none"/><path d="M26 54a24 22 0 0 1 48 0q-4 8-9 3q-5 8-10 2q-5 8-10 2q-5 5-10-2q-6 4-9-5z" fill="#f7b4cd"/><path d="M34 34a16 15 0 0 1 32 0q-3 6-8 2q-4 5-8 1q-4 5-8 0q-5 3-8-3z" fill="#fff"/><circle cx="50" cy="15" r="6" fill="#e5546f"/><path d="M50 9q4-6 9-6" stroke="#6f9a6a" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+      <symbol id="waffle" viewBox="0 0 100 100"><rect x="12" y="16" width="76" height="70" rx="16" fill="#f2c47c"/><g stroke="#d99a4e" stroke-width="3.2" stroke-linecap="round"><path d="M38 20v62M62 20v62M16 42h68M16 62h68"/></g><path d="M12 38q0-22 22-22h32q22 0 22 22q-4 10-10 4q-4 14-10 4q-5 12-12 2q-6 8-12 0q-6 8-12-2q-6 6-10-4q-8 4-12-4z" fill="#c9773a" opacity=".85"/><rect x="38" y="36" width="24" height="20" rx="5" fill="#fff2b3"/><path d="M42 42h16" stroke="#f1d985" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="fries" viewBox="0 0 100 100"><g fill="#ffd96b" stroke="#f0b93f" stroke-width="1.2"><rect x="26" y="14" width="9" height="46" rx="3" transform="rotate(-10 30 60)"/><rect x="36" y="8" width="9" height="52" rx="3" transform="rotate(-4 40 60)"/><rect x="47" y="12" width="9" height="48" rx="3"/><rect x="58" y="6" width="9" height="54" rx="3" transform="rotate(5 62 60)"/><rect x="68" y="16" width="9" height="44" rx="3" transform="rotate(11 72 60)"/></g><path d="M20 54H80L73 96H27Z" fill="#e8596f"/><path d="M24 70H76L74.5 82H25.5Z" fill="#fff"/><circle cx="50" cy="76" r="4" fill="#e8596f"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Drifting sky (decorative background) -->
+  <div class="sky" aria-hidden="true">
+    <svg class="sky-item sun"><use href="#sun"/></svg>
+    <svg class="sky-item moon"><use href="#moon"/></svg>
+    <svg class="sky-item star s1"><use href="#star"/></svg>
+    <svg class="sky-item star s2"><use href="#star"/></svg>
+    <svg class="sky-item star s3"><use href="#star"/></svg>
+    <svg class="sky-item cloud c1"><use href="#cloud"/></svg>
+    <svg class="sky-item cloud c2"><use href="#cloud"/></svg>
+    <svg class="sky-item cloud c3"><use href="#cloud"/></svg>
+    <svg class="sky-item cloud c4"><use href="#cloud"/></svg>
+  </div>
+
   <main class="wrap">
 
     <!-- HERO -->
     <header class="hero">
+      <svg class="hero-lily l-a" aria-hidden="true"><use href="#lily-pink"/></svg>
+      <svg class="hero-lily l-b" aria-hidden="true"><use href="#lily-white"/></svg>
+      <svg class="hero-lily l-c" aria-hidden="true"><use href="#lily-pink"/></svg>
       <div class="eyebrow">A LITTLE CORNER OF THE INTERNET ♡</div>
       <h1>Somewhere<br>Between You &amp; Me</h1>
       <div class="subtitle">Two hearts, two screens, one little world.</div>
@@ -64,22 +95,22 @@
 
       <div class="grid">
         <div class="tile">
-          <div class="emoji">📷</div>
+          <svg class="sticker" aria-hidden="true"><use href="#waffle"/></svg>
           <h3>Our memories</h3>
           <div class="small">Little moments, forever</div>
         </div>
         <div class="tile">
-          <div class="emoji">💌</div>
+          <svg class="sticker" aria-hidden="true"><use href="#cloud"/></svg>
           <h3>Our mailbox</h3>
           <div class="small">A message just for you</div>
         </div>
         <div class="tile">
-          <div class="emoji">🏐</div>
+          <svg class="sticker" aria-hidden="true"><use href="#sun"/></svg>
           <h3>Your big day</h3>
           <div class="small">Always proud of you</div>
         </div>
         <div class="tile">
-          <div class="emoji">🌷</div>
+          <svg class="sticker" aria-hidden="true"><use href="#icecream"/></svg>
           <h3>Our future</h3>
           <div class="small">Things we'll do together</div>
         </div>
@@ -158,6 +189,14 @@
 
     <!-- FOOTER -->
     <footer>
+      <div class="sticker-row" aria-hidden="true">
+        <svg class="sticker"><use href="#lily-white"/></svg>
+        <svg class="sticker"><use href="#icecream"/></svg>
+        <svg class="sticker"><use href="#fries"/></svg>
+        <svg class="sticker"><use href="#waffle"/></svg>
+        <svg class="sticker"><use href="#moon"/></svg>
+        <svg class="sticker"><use href="#lily-pink"/></svg>
+      </div>
       <div class="script">Distance means so little when someone means so much.</div>
       <div>made for two ♡</div>
     </footer>
