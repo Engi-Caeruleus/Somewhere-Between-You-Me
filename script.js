@@ -83,7 +83,13 @@ async function addPhotos(){
     const path=`${world.id}/${user.id}/${crypto.randomUUID()}-${f.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;
     const {error:e}=await db.storage.from(BUCKET).upload(path,f,{contentType:f.type});
     if(e){msg(e.message,true);continue;}
-    const {error:r}=await db.from("photos").insert({world_id:world.id,created_by:user.id,storage_path:path,caption:$("photoCaption").value.trim()});
+    const {error:r}=await db.from("photos").insert({
+  world_id: world.id,
+  created_by: user.id,
+  uploaded_by: user.id,
+  storage_path: path,
+  caption: $("photoCaption").value.trim()
+});
     if(r){await db.storage.from(BUCKET).remove([path]);msg(r.message,true);}
   }
   $("photoInput").value="";$("photoCaption").value="";await loadPhotos();msg("Memory added ♡");
